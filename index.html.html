@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>BarFesta POS - Labirinto Psicadélico</title>
+    <!-- PWA / App Configurações -->
+    <meta name="theme-color" content="#8b5cf6">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Labirinto PDV">
+    <link rel="manifest" id="pwaManifestLink">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter e Cinzel para estética mística -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome para ícones nítidos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mystic: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#070612',
+                            900: '#100d24',
+                            800: '#191536',
+                            700: '#27214f',
+                            600: '#3b3275',
+                        },
+                        neon: {
+                            amber: '#f5b942',
+                            emerald: '#2dd4bf',
+                            purple: '#a855f7',
+                            rose: '#f43f5e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos customizados com atmosfera mística e psicodélica do labirinto */
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            min-height: 100dvh;
+            max-width: 100vw;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050412;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(217, 70, 239, 0.38), transparent 36%),
+                radial-gradient(circle at 86% 16%, rgba(34, 211, 238, 0.34), transparent 38%),
+                radial-gradient(circle at 52% 46%, rgba(139, 92, 246, 0.22), transparent 46%),
+                radial-gradient(circle at 28% 88%, rgba(16, 185, 129, 0.20), transparent 42%),
+                radial-gradient(circle at 76% 86%, rgba(245, 158, 11, 0.22), transparent 42%),
+                linear-gradient(135deg, rgba(14, 7, 36, 0.96) 0%, rgba(7, 13, 34, 0.98) 50%, rgba(24, 7, 38, 0.96) 100%);
+            background-size: 160% 160%;
+            animation: psychedelicShift 14s ease-in-out infinite alternate;
+            color: #f5f3ff;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        .app-full-screen {
+            width: 100%;
+            height: 100%;
+            min-height: 100dvh;
+        }
+
+        @keyframes psychedelicShift {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 65% 40%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        .font-mystic { font-family: 'Cinzel', serif; }
+
+        .mystic-panel {
+            background: linear-gradient(180deg, rgba(20, 12, 48, 0.92) 0%, rgba(10, 9, 28, 0.94) 100%);
+            backdrop-filter: blur(14px);
+            border-color: rgba(217, 70, 239, 0.32);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 28px rgba(139, 92, 246, 0.14);
+        }
+
+        .mystic-card {
+            background: linear-gradient(155deg, rgba(42, 18, 82, 0.92) 0%, rgba(14, 24, 52, 0.95) 55%, rgba(26, 10, 54, 0.97) 100%);
+            border: 1px solid rgba(217, 70, 239, 0.42);
+            box-shadow: 0 8px 24px -10px rgba(217, 70, 239, 0.45), 0 0 14px rgba(34, 211, 238, 0.12), inset 0 1px 0 rgba(245, 185, 66, 0.18);
+        }
+
+        .mystic-card:hover {
+            border-color: rgba(34, 211, 238, 0.85);
+            box-shadow: 0 12px 32px -8px rgba(217, 70, 239, 0.65), 0 0 24px rgba(34, 211, 238, 0.32), 0 0 16px rgba(245, 185, 66, 0.25);
+        }
+
+        .mystic-gold-btn {
+            background: linear-gradient(120deg, #f472b6 0%, #f5b942 48%, #22d3ee 100%);
+            color: #090714;
+            border: 1px solid rgba(254, 243, 199, 0.75);
+            box-shadow: 0 6px 24px rgba(217, 70, 239, 0.35), 0 0 18px rgba(34, 211, 238, 0.3);
+        }
+
+        .mystic-gold-btn:hover { filter: brightness(1.08); }
+
+        .payment-maze-bg {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-maze-bg::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.16;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='3'%3E%3Ccircle cx='180' cy='180' r='165' stroke='%23e879f9'/%3E%3Ccircle cx='180' cy='180' r='135' stroke='%2322d3ee' stroke-dasharray='155 24'/%3E%3Ccircle cx='180' cy='180' r='105' stroke='%23f5b942' stroke-dasharray='115 22'/%3E%3Ccircle cx='180' cy='180' r='75' stroke='%23a855f7' stroke-dasharray='82 18'/%3E%3Ccircle cx='180' cy='180' r='45' stroke='%232dd4bf' stroke-dasharray='48 14'/%3E%3Cpath d='M180 15 V45 M345 180 H315 M180 345 V315 M15 180 H45 M296 64 L274 86 M296 296 L274 274 M64 296 L86 274 M64 64 L86 86' stroke='%23f472b6'/%3E%3Cpath d='M105 180 H135 M225 180 H255 M180 105 V135 M180 225 V255' stroke='%2338bdf8'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 420px 420px;
+            background-position: center;
+            background-repeat: repeat;
+            filter: drop-shadow(0 0 12px rgba(217, 70, 239, 0.35));
+        }
+
+        .payment-maze-bg > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #100d24; }
+        ::-webkit-scrollbar-thumb { background: #3b3275; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+
+        .product-card:active { transform: scale(0.96); }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop { animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    </style>
+</head>
+<body class="app-full-screen flex flex-col overflow-hidden bg-dark-950 text-zinc-100">
+
+    <!-- HEADER SUPERIOR -->
+    <header class="mystic-panel border-b px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shrink-0 z-20">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-stone-900 flex items-center justify-center shadow-lg shadow-stone-950/80 border-2 border-stone-500/70 overflow-hidden shrink-0">
+                <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Labirinto Redondo de Pedra Rústica">
+                    <defs>
+                        <radialGradient id="rusticStoneBg" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#44403c"/>
+                            <stop offset="55%" stop-color="#292524"/>
+                            <stop offset="100%" stop-color="#1c1917"/>
+                        </radialGradient>
+                        <linearGradient id="rusticWallStone" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#d6d3d1"/>
+                            <stop offset="45%" stop-color="#a8a29e"/>
+                            <stop offset="100%" stop-color="#78716c"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="32" fill="url(#rusticStoneBg)"/>
+                    <circle cx="15" cy="18" r="1.2" fill="#57534e" opacity="0.6"/>
+                    <circle cx="49" cy="16" r="1.5" fill="#1c1917" opacity="0.7"/>
+                    <circle cx="18" cy="48" r="1.4" fill="#1c1917" opacity="0.7"/>
+                    <circle cx="48" cy="47" r="1.1" fill="#57534e" opacity="0.5"/>
+                    <path d="M9 26 L13 28 M50 38 L55 40 M25 55 L27 51" stroke="#1c1917" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+                    <path d="M35 3.5 A28.5 28.5 0 1 1 29 3.5" stroke="#1c1917" stroke-width="5.2" stroke-linecap="round"/>
+                    <path d="M35 3.5 A28.5 28.5 0 1 1 29 3.5" stroke="url(#rusticWallStone)" stroke-width="3.6" stroke-linecap="round"/>
+                    <path d="M22 11.5 A22.5 22.5 0 1 1 10.5 38" stroke="#1c1917" stroke-width="4.8" stroke-linecap="round"/>
+                    <path d="M22 11.5 A22.5 22.5 0 1 1 10.5 38" stroke="url(#rusticWallStone)" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M32 15.5 A16.5 16.5 0 1 1 16.5 24" stroke="#1c1917" stroke-width="4.6" stroke-linecap="round"/>
+                    <path d="M32 15.5 A16.5 16.5 0 1 1 16.5 24" stroke="url(#rusticWallStone)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M40 25 A10.5 10.5 0 1 1 25 22.5" stroke="#1c1917" stroke-width="4.2" stroke-linecap="round"/>
+                    <path d="M40 25 A10.5 10.5 0 1 1 25 22.5" stroke="url(#rusticWallStone)" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M32 3.5 V9.5 M54.5 32 H48.5 M32 54.5 V48.5 M15.5 32 H9.5 M44 13.5 L40 18 M20 44 L24 39.5" stroke="#1c1917" stroke-width="4.4" stroke-linecap="round"/>
+                    <path d="M32 3.5 V9.5 M54.5 32 H48.5 M32 54.5 V48.5 M15.5 32 H9.5 M44 13.5 L40 18 M20 44 L24 39.5" stroke="url(#rusticWallStone)" stroke-width="2.8" stroke-linecap="round"/>
+                    <circle cx="32" cy="32" r="4.5" fill="#292524" stroke="url(#rusticWallStone)" stroke-width="2.4"/>
+                    <circle cx="32" cy="32" r="1.6" fill="#d6d3d1"/>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 id="eventNameDisplay" class="font-mystic font-extrabold text-sm sm:text-lg tracking-wider bg-gradient-to-r from-amber-200 via-emerald-300 to-fuchsia-300 bg-clip-text text-transparent leading-none">LABIRINTO PSICADÉLICO</h1>
+                    <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-400/15 text-cyan-300 border border-cyan-400/35">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 mr-1.5 animate-pulse"></span> CAIXA ABERTO
+                    </span>
+                </div>
+                <div class="text-xs text-purple-200/80 mt-1 flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="openUserLoginModal(false)" title="Clique para trocar o usuário / operador" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 font-bold transition">
+                        <i class="fa-solid fa-user-pen text-[10px] text-cyan-300"></i>
+                        <span id="headerOperatorName">---</span>
+                        <span class="text-[10px] text-cyan-300/80 underline ml-0.5">Trocar</span>
+                    </button>
+                    <span>• Próx. Ficha: <span id="headerNextOrder" class="font-bold text-amber-300">#001</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+            <button onclick="openUserLoginModal(false)" title="Trocar Atendente / Operador" class="px-2.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-users text-cyan-300"></i>
+                <span class="hidden sm:inline">Trocar Usuário</span>
+            </button>
+            <button id="installAppBtn" onclick="installPwaApp()" title="Instalar Aplicativo no Dispositivo" class="px-2.5 py-2 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/50 text-fuchsia-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-mobile-screen-button text-cyan-300"></i>
+                <span class="hidden sm:inline">App</span>
+            </button>
+            <button onclick="openPinSettingsModal()" title="Configurar PIN de Gerente" class="px-2.5 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 border border-dark-600 text-xs sm:text-sm font-bold text-zinc-300 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                <span class="hidden md:inline">PIN Gerente</span>
+            </button>
+            <button onclick="toggleCurrency()" title="Alternar Moeda (R$ / €)" class="px-2.5 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 border border-dark-600 text-xs sm:text-sm font-bold text-amber-400 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-coins"></i>
+                <span id="currencyBadge">€</span>
+            </button>
+            <button onclick="requestProtectedAction('Gerenciar Produtos', () => openModal('productsModal'))" class="px-3 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 border border-dark-600 text-xs sm:text-sm font-semibold text-zinc-200 transition flex items-center gap-2">
+                <i class="fa-solid fa-boxes-stacked text-purple-400"></i>
+                <span class="hidden md:inline">Produtos</span>
+            </button>
+            <button onclick="openReportsModal()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs sm:text-sm font-bold text-amber-300 transition flex items-center gap-2">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Caixa / Relatório</span>
+                <span id="headerSalesCount" class="bg-amber-500 text-dark-950 text-[11px] font-extrabold px-1.5 py-0.2 rounded-md">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+        <section class="flex-1 flex flex-col h-full overflow-hidden bg-transparent">
+            <div class="p-3 sm:p-4 mystic-panel border-b space-y-3 shrink-0">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
+                    <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="Buscar bebida, drink ou combo..."
+                        class="w-full bg-dark-800 border border-dark-700 focus:border-amber-500 rounded-xl pl-10 pr-10 py-2.5 text-sm sm:text-base text-white placeholder-zinc-500 focus:outline-none transition">
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-sm">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+            </div>
+
+            <div id="productGrid" class="flex-1 overflow-y-auto p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3.5 content-start pb-24 lg:pb-6"></div>
+        </section>
+
+        <!-- BARRA FLUTUANTE MOBILE -->
+        <div id="mobileCartBar" class="lg:hidden fixed bottom-0 inset-x-0 p-3 bg-dark-900/95 backdrop-blur-md border-t border-dark-700 z-30 flex items-center justify-between gap-3">
+            <button onclick="toggleMobileCart(true)" class="flex-1 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-dark-950 font-extrabold py-3.5 px-4 rounded-xl shadow-lg shadow-emerald-500/20 flex items-center justify-between transition">
+                <div class="flex items-center gap-2.5">
+                    <span id="mobileCartBadge" class="bg-dark-950 text-emerald-400 text-xs font-extrabold px-2.5 py-1 rounded-lg">0 itens</span>
+                    <span class="text-sm uppercase tracking-wide">Ver Pedido</span>
+                </div>
+                <span id="mobileCartTotal" class="text-lg font-black">€ 0,00</span>
+            </button>
+        </div>
+
+        <!-- CARRINHO E CHECKOUT -->
+        <aside id="cartPanel" class="fixed inset-0 lg:static lg:w-[400px] xl:w-[440px] mystic-panel border-l flex flex-col h-full z-40 transform translate-y-full lg:translate-y-0 transition-transform duration-200 ease-out shrink-0">
+            <div class="p-3.5 sm:p-4 border-b border-purple-500/20 flex items-center justify-between bg-dark-800/70 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <button onclick="toggleMobileCart(false)" class="lg:hidden p-2 -ml-1 rounded-lg bg-dark-700 text-zinc-200 hover:text-white">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <h2 class="font-extrabold text-base sm:text-lg text-white flex items-center gap-2">
+                        <i class="fa-solid fa-receipt text-amber-400"></i>
+                        Pedido Atual
+                    </h2>
+                    <span id="cartItemCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-dark-700 text-zinc-300">0</span>
+                </div>
+                <button onclick="requestClearCart()" id="clearCartBtn" class="text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 px-2.5 py-1.5 rounded-lg transition disabled:opacity-30" disabled>
+                    <i class="fa-solid fa-trash-can mr-1"></i> Limpar
+                </button>
+            </div>
+
+            <div id="cartItemsList" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2.5">
+                <div id="emptyCartState" class="h-full flex flex-col items-center justify-center text-center p-6 text-zinc-500">
+                    <div class="w-16 h-16 rounded-2xl bg-dark-800 flex items-center justify-center text-3xl mb-3 border border-dark-700">🍻</div>
+                    <p class="font-semibold text-zinc-300 text-sm">Nenhum item no pedido</p>
+                    <p class="text-xs mt-1 max-w-[220px]">Toque nos produtos ao lado para adicionar rapidamente ao caixa.</p>
+                </div>
+            </div>
+
+            <div class="payment-maze-bg p-3.5 sm:p-4 bg-dark-800/90 border-t border-dark-700 space-y-3.5 shrink-0">
+                <div class="flex items-baseline justify-between">
+                    <span class="text-sm font-semibold text-zinc-400 uppercase tracking-wider">Total a Pagar</span>
+                    <span id="cartTotalDisplay" class="text-2xl sm:text-3xl font-black text-white tracking-tight">€ 0,00</span>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Forma de Pagamento</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="selectPaymentMethod('PIX / MBWay')" data-pay="PIX / MBWay" class="pay-btn py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 transition">
+                            <i class="fa-solid fa-qrcode text-base"></i>
+                            <span id="pixLabel">PIX / MBWay</span>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('Cartão')" data-pay="Cartão" class="pay-btn py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 transition">
+                            <i class="fa-regular fa-credit-card text-base"></i>
+                            <span>Cartão</span>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('Dinheiro')" data-pay="Dinheiro" class="pay-btn py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 transition">
+                            <i class="fa-solid fa-money-bill-wave text-base"></i>
+                            <span>Dinheiro</span>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('Cortesia (Sem Cobrar)')" data-pay="Cortesia (Sem Cobrar)" class="pay-btn py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 transition">
+                            <i class="fa-solid fa-gift text-base"></i>
+                            <span>Cortesia</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="cashCalculatorBox" class="hidden bg-dark-900 border border-dark-700 rounded-xl p-3 space-y-2.5 animate-pop">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="cashReceivedInput" class="text-xs font-bold text-zinc-300">Valor Recebido:</label>
+                        <div class="relative w-36">
+                            <span id="cashInputPrefix" class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-zinc-400">€</span>
+                            <input type="number" step="0.01" min="0" id="cashReceivedInput" oninput="calculateChange()" placeholder="0,00"
+                                class="w-full bg-dark-800 border border-dark-600 focus:border-amber-500 rounded-lg pl-8 pr-2.5 py-1.5 text-right font-extrabold text-white text-sm focus:outline-none">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <button type="button" onclick="setExactCash()" class="py-1.5 rounded-lg bg-dark-700 hover:bg-dark-600 text-[11px] font-bold text-amber-400 transition">Exato</button>
+                        <button type="button" onclick="addCashNote(10)" class="py-1.5 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs font-bold text-zinc-200 transition">+10</button>
+                        <button type="button" onclick="addCashNote(20)" class="py-1.5 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs font-bold text-zinc-200 transition">+20</button>
+                        <button type="button" onclick="addCashNote(50)" class="py-1.5 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs font-bold text-zinc-200 transition">+50</button>
+                        <button type="button" onclick="addCashNote(100)" class="py-1.5 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs font-bold text-zinc-200 transition">+100</button>
+                    </div>
+                    <div class="flex items-center justify-between pt-1.5 border-t border-dark-800">
+                        <span class="text-xs font-bold uppercase text-zinc-400">Troco a Devolver:</span>
+                        <span id="changeAmountDisplay" class="text-lg font-black text-emerald-400">€ 0,00</span>
+                    </div>
+                </div>
+
+                <button id="checkoutBtn" onclick="finalizeSale()" disabled
+                    class="w-full py-4 rounded-xl mystic-gold-btn disabled:bg-dark-700 disabled:from-dark-700 disabled:to-dark-700 disabled:text-zinc-500 disabled:border-dark-600 disabled:cursor-not-allowed active:scale-[0.99] font-black text-base sm:text-lg uppercase tracking-wide disabled:shadow-none transition flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-check-circle text-xl"></i>
+                    <span id="checkoutBtnLabel">Finalizar Venda</span>
+                </button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- MODAIS DO SISTEMA -->
+    <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-dark-800 border border-dark-600 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl animate-pop">
+            <div class="bg-emerald-500 text-dark-950 p-4 text-center">
+                <div class="w-12 h-12 rounded-full bg-dark-950/15 mx-auto flex items-center justify-center text-2xl mb-1"><i class="fa-solid fa-check"></i></div>
+                <h3 class="font-black text-lg uppercase tracking-tight">Venda Confirmada!</h3>
+                <p class="text-xs font-bold opacity-80" id="receiptTimestamp">--/--/---- --:--</p>
+            </div>
+            <div class="p-5 space-y-4">
+                <!-- Totais e Troco -->
+                <div class="space-y-1 text-sm">
+                    <div class="flex justify-between font-bold text-zinc-300">
+                        <span>Atendente:</span>
+                        <span id="receiptOperatorName" class="text-cyan-300">---</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-zinc-300">
+                        <span>Pagamento:</span>
+                        <span id="receiptPaymentMethod" class="text-white">PIX / MBWay</span>
+                    </div>
+                    <div class="flex justify-between text-base font-black text-white pt-1">
+                        <span>TOTAL PAGO:</span>
+                        <span id="receiptTotal" class="text-emerald-400">€ 0,00</span>
+                    </div>
+                    <div id="receiptChangeRow" class="hidden flex justify-between text-sm font-bold text-amber-400 pt-1 border-t border-dark-700">
+                        <span>Troco Devolvido:</span>
+                        <span id="receiptChange">€ 0,00</span>
+                    </div>
+                </div>
+                <button onclick="closeModal('receiptModal')" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-dark-950 font-black uppercase tracking-wide text-sm transition shadow-lg shadow-amber-500/20">
+                    Próximo Cliente (Enter)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="productsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-dark-900 border border-dark-700 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between bg-dark-800">
+                <h3 class="font-extrabold text-lg text-white flex items-center gap-2"><i class="fa-solid fa-boxes-stacked text-purple-400"></i> Gerenciar Cardápio / Produtos</h3>
+                <button onclick="closeModal('productsModal')" class="w-9 h-9 rounded-xl bg-dark-700 hover:bg-dark-600 text-zinc-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="productForm" onsubmit="saveProduct(event)" class="p-4 bg-dark-800/50 border-b border-dark-700 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                <input type="hidden" id="editProductId">
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">Emoji</label>
+                    <input type="text" id="prodEmoji" value="🍺" maxlength="4" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-3 py-2 text-center text-xl">
+                </div>
+                <div class="sm:col-span-4">
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">Nome</label>
+                    <input type="text" id="prodName" placeholder="Ex: Cerveja Lata" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-3 py-2 text-sm text-white">
+                </div>
+                <div class="sm:col-span-3">
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">Categoria</label>
+                    <select id="prodCategory" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-3 py-2 text-sm text-white">
+                        <option value="Cervejas">Cervejas</option>
+                        <option value="Drinks">Drinks</option>
+                        <option value="Destilados">Destilados</option>
+                        <option value="Sem Álcool">Sem Álcool</option>
+                        <option value="Combos/Petiscos">Combos/Petiscos</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-3">
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">Preço (<span class="currency-symbol">€</span>)</label>
+                    <input type="number" step="0.01" min="0.10" id="prodPrice" placeholder="0.00" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-3 py-2 text-sm text-white font-bold">
+                </div>
+                <div class="sm:col-span-4">
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">Estoque (vazio = ilimitado)</label>
+                    <input type="number" step="1" min="0" id="prodStock" placeholder="Ex: 100" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-3 py-2 text-sm text-white font-bold">
+                </div>
+                <div class="sm:col-span-4">
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">Alerta Estoque Baixo</label>
+                    <input type="number" step="1" min="1" id="prodLowStockAlert" value="10" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-3 py-2 text-sm text-white font-bold">
+                </div>
+                <div class="sm:col-span-12 bg-dark-900/80 border border-dark-700 rounded-xl p-3 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-purple-300">Baixa Automática em Outros Produtos</span>
+                        <button type="button" onclick="addRecipeRow()" class="px-3 py-1.5 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 text-xs font-bold"><i class="fa-solid fa-plus mr-1"></i> Vincular Insumo</button>
+                    </div>
+                    <div id="prodRecipeList" class="space-y-2"></div>
+                </div>
+                <div class="sm:col-span-12 flex items-center justify-between gap-2 pt-1">
+                    <button type="button" onclick="resetDefaultCatalog()" class="text-xs font-semibold text-zinc-400 hover:text-zinc-200 underline">Restaurar Cardápio Padrão</button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="cancelEditProdBtn" onclick="resetProductForm()" class="hidden px-3.5 py-2 rounded-xl bg-dark-700 text-xs font-bold text-zinc-300">Cancelar</button>
+                        <button type="submit" id="saveProdBtn" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-plus"></i><span>Adicionar Produto</span></button>
+                    </div>
+                </div>
+            </form>
+            <div class="flex-1 overflow-y-auto p-4 space-y-2">
+                <div class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Itens no Cardápio (<span id="manageProdCount">0</span>)</div>
+                <div id="manageProductsList" class="space-y-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reportsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-dark-900 border border-dark-700 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between bg-dark-800">
+                <h3 class="font-extrabold text-lg text-white flex items-center gap-2"><i class="fa-solid fa-chart-pie text-amber-400"></i> Fechamento e Relatório de Caixa</h3>
+                <div class="flex items-center gap-2">
+                    <button onclick="copyWhatsAppSummary()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5"><i class="fa-brands fa-whatsapp"></i><span class="hidden sm:inline">Copiar Resumo</span></button>
+                    <button onclick="exportCSV()" class="px-3 py-1.5 rounded-xl bg-dark-700 text-zinc-200 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-file-csv text-amber-400"></i><span class="hidden sm:inline">CSV</span></button>
+                    <button onclick="closeModal('reportsModal')" class="w-9 h-9 rounded-xl bg-dark-700 text-zinc-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-5">
+                <div class="bg-dark-800/70 border border-dark-700 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span class="text-xs sm:text-sm font-bold text-white"><i class="fa-solid fa-calendar-day text-amber-400 mr-1.5"></i> Filtrar Vendas por Dia:</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="filterAllDaysBtn" onclick="setReportDateFilter('ALL')" class="px-3 py-1.5 rounded-xl bg-amber-500 text-dark-950 text-xs font-black">Todos os Dias</button>
+                        <button type="button" id="filterTodayBtn" onclick="setReportDateFilter('TODAY')" class="px-3 py-1.5 rounded-xl bg-dark-700 text-zinc-200 text-xs font-bold">Hoje</button>
+                        <input type="date" id="reportDateInput" onchange="setReportDateFilter('CUSTOM', this.value)" class="bg-dark-900 border border-dark-600 rounded-xl px-3 py-1.5 text-xs font-bold text-white">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl p-3.5"><span class="text-[11px] font-bold uppercase text-zinc-400">Faturamento</span><p id="repTotalRevenue" class="text-xl sm:text-2xl font-black text-emerald-400 mt-1">€ 0,00</p></div>
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl p-3.5"><span class="text-[11px] font-bold uppercase text-zinc-400">Pedidos</span><p id="repTotalOrders" class="text-xl sm:text-2xl font-black text-white mt-1">0</p></div>
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl p-3.5"><span class="text-[11px] font-bold uppercase text-zinc-400">Ticket Médio</span><p id="repAvgTicket" class="text-xl sm:text-2xl font-black text-amber-400 mt-1">€ 0,00</p></div>
+                    <div class="bg-dark-800 border border-dark-700 rounded-2xl p-3.5"><span class="text-[11px] font-bold uppercase text-zinc-400">Itens Vendidos</span><p id="repTotalItems" class="text-xl sm:text-2xl font-black text-purple-400 mt-1">0</p></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-dark-800/70 border border-dark-700 rounded-2xl p-4">
+                        <h4 class="font-bold text-sm text-white mb-3">Por Forma de Pagamento</h4>
+                        <div id="repPaymentBreakdown" class="space-y-3 text-sm"></div>
+                        <div id="repCourtesySummary" class="hidden mt-3 pt-3 border-t border-dark-700/80 text-xs flex items-center justify-between text-amber-300 font-bold">
+                            <span>Cortesias:</span>
+                            <span id="repCourtesyCount">0 baixas</span>
+                        </div>
+                    </div>
+                    <div class="bg-dark-800/70 border border-dark-700 rounded-2xl p-4">
+                        <h4 class="font-bold text-sm text-white mb-3">Por Atendente</h4>
+                        <div id="repOperatorBreakdown" class="space-y-2 text-sm max-h-52 overflow-y-auto"></div>
+                    </div>
+                    <div class="bg-dark-800/70 border border-dark-700 rounded-2xl p-4">
+                        <h4 class="font-bold text-sm text-white mb-3">Mais Vendidos</h4>
+                        <div id="repTopProducts" class="space-y-2 text-sm max-h-52 overflow-y-auto"></div>
+                    </div>
+                </div>
+                <div class="bg-dark-800/40 border border-dark-700 rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-sm text-white">Histórico de Pedidos</h4>
+                        <button onclick="requestResetRegister()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-400 text-xs font-bold"><i class="fa-solid fa-rotate-left mr-1"></i> Zerar Caixa</button>
+                    </div>
+                    <div id="repSalesHistory" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="saleDetailsModal" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-dark-900 border border-dark-700 rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between bg-dark-800">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-extrabold text-base sm:text-lg text-white">Pedido <span id="detOrderNumber" class="text-amber-400">#001</span></h3>
+                        <span id="detStatusBadge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">Concluído</span>
+                    </div>
+                    <p id="detOrderMeta" class="text-xs text-zinc-400 mt-0.5">--</p>
+                </div>
+                <button onclick="closeModal('saleDetailsModal')" class="w-9 h-9 rounded-xl bg-dark-700 text-zinc-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-4">
+                <div id="detItemsList" class="space-y-2"></div>
+                <div id="detRefundLogsSection" class="hidden bg-dark-800/70 border border-dark-700 rounded-xl p-3 space-y-1">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-400">Histórico de Estornos</label>
+                    <div id="detRefundLogsList" class="text-xs text-zinc-300 space-y-1"></div>
+                </div>
+            </div>
+            <div class="p-4 bg-dark-800 border-t border-dark-700 flex items-center justify-between gap-3">
+                <div><span class="text-xs text-zinc-400 block">Total Atual</span><span id="detNetTotal" class="text-xl font-black text-emerald-400">€ 0,00</span></div>
+                <button id="detCancelFullBtn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold"><i class="fa-solid fa-ban mr-1"></i> Cancelar Venda</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="hidden fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-dark-800 border border-dark-600 rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-2xl animate-pop">
+            <h3 id="confirmTitle" class="font-extrabold text-lg text-white">Confirmar Ação</h3>
+            <p id="confirmMessage" class="text-sm text-zinc-300 leading-relaxed">Tem certeza?</p>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button type="button" onclick="closeModal('confirmModal')" class="px-4 py-2.5 rounded-xl bg-dark-700 text-zinc-200 text-xs sm:text-sm font-bold">Cancelar</button>
+                <button type="button" id="confirmActionBtn" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-bold">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pinAuthModal" class="hidden fixed inset-0 z-[65] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-dark-800 border border-dark-600 rounded-2xl w-full max-w-xs p-5 space-y-4 shadow-2xl animate-pop">
+            <div class="flex items-center justify-between">
+                <span class="text-emerald-400 font-extrabold text-base"><i class="fa-solid fa-shield-halved mr-1.5"></i> PIN de Gerente</span>
+                <button type="button" onclick="closeModal('pinAuthModal')" class="w-8 h-8 rounded-lg bg-dark-700 text-zinc-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p id="pinAuthSubtitle" class="text-xs text-zinc-400">Digite o PIN para autorizar</p>
+            <div>
+                <input type="password" id="pinInputDisplay" readonly placeholder="••••" class="w-full bg-dark-900 border border-dark-600 rounded-xl py-3 px-4 text-center text-2xl font-black tracking-[0.4em] text-white">
+                <p id="pinErrorMsg" class="hidden text-xs font-bold text-rose-400 text-center mt-1.5">PIN incorreto!</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="appendPinDigit('1')" class="py-3 rounded-xl bg-dark-700 text-white font-black text-lg">1</button>
+                <button type="button" onclick="appendPinDigit('2')" class="py-3 rounded-xl bg-dark-700 text-white font-black text-lg">2</button>
+                <button type="button" onclick="appendPinDigit('3')" class="py-3 rounded-xl bg-dark-700 text-white font-black text-lg">3</button>
+                <button type="button" onclick="appendPinDigit('4')" class="py-3 rounded-xl bg-dark-700 text-white font-black text-lg">4</button>
+                <button type="button" onclick="appendPinDigit('5')" class="py-3 rounded-xl bg-dark-700 text-white font-black text-lg">5</button>
+                <button type="button" onclick="appendPinDigit('6')" class="py-3 rounded-xl bg-dark-700 text-white font-black text-lg">6</button>
+                <button type="button" onclick="appendPinDigit('7')" class="py-3 rounded-xl bg-dark-700 text-white font-black text-lg">7</button>
+                <button type="button" onclick="appendPinDigit('8')" class="py-3 rounded-xl bg-dark-700 text-white font-black text-lg">8</button>
+                <button type="button" onclick="appendPinDigit('9')" class="py-3 rounded-xl bg-dark-700 text-white font-black text-lg">9</button>
+                <button type="button" onclick="backspacePinDigit()" class="py-3 rounded-xl bg-dark-900 text-amber-400 font-bold"><i class="fa-solid fa-delete-left"></i></button>
+                <button type="button" onclick="appendPinDigit('0')" class="py-3 rounded-xl bg-dark-700 text-white font-black text-lg">0</button>
+                <button type="button" onclick="submitPinAuth()" class="py-3 rounded-xl bg-emerald-500 text-dark-950 font-black"><i class="fa-solid fa-check"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pinSettingsModal" class="hidden fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-dark-900 border border-dark-700 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl animate-pop">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between bg-dark-800">
+                <h3 class="font-extrabold text-base text-white"><i class="fa-solid fa-key text-emerald-400 mr-1.5"></i> Alterar PIN de Gerente</h3>
+                <button type="button" onclick="closeModal('pinSettingsModal')" class="w-8 h-8 rounded-lg bg-dark-700 text-zinc-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveNewManagerPin(event)" class="p-4 space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">Novo PIN (4 a 6 números)</label>
+                    <input type="password" id="newManagerPinInput" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-3 py-2 text-center text-lg font-black tracking-widest text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 mb-1">Confirmar Novo PIN</label>
+                    <input type="password" id="confirmNewManagerPinInput" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-3 py-2 text-center text-lg font-black tracking-widest text-white">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 text-dark-950 font-black text-sm uppercase">Salvar Novo PIN</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="userLoginModal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-dark-900 border border-dark-700 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between bg-dark-800">
+                <h3 class="font-extrabold text-base sm:text-lg text-white"><i class="fa-solid fa-user-check text-emerald-400 mr-1.5"></i> Acesso de Atendentes</h3>
+                <button id="closeUserLoginBtn" type="button" onclick="closeModal('userLoginModal')" class="w-9 h-9 rounded-xl bg-dark-700 text-zinc-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-5">
+                <div class="bg-dark-800/60 border border-dark-700 rounded-xl p-4 space-y-3">
+                    <div id="loginUsersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    <p class="text-[11px] text-zinc-400">PINs iniciais: <strong class="text-amber-400">Gerente: 1234</strong> • <strong class="text-emerald-400">Caixa 1: 1111</strong> • <strong class="text-emerald-400">Atendente Bar: 2222</strong></p>
+                    <form onsubmit="submitUserLogin(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end pt-2 border-t border-dark-700/70">
+                        <div class="sm:col-span-7">
+                            <label for="userLoginPinInput" class="block text-xs font-bold text-zinc-400 mb-1">PIN (<span id="selectedLoginUserName" class="text-amber-400">---</span>)</label>
+                            <input type="text" id="userLoginPinInput" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" placeholder="Ex: 1234" required class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3.5 py-2.5 text-center text-lg font-black tracking-widest text-white">
+                            <p id="userLoginError" class="hidden text-[11px] font-bold text-rose-400 mt-1">PIN inválido!</p>
+                        </div>
+                        <div class="sm:col-span-5">
+                            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-500 text-dark-950 font-black text-sm uppercase"><i class="fa-solid fa-right-to-bracket mr-1"></i> Entrar no Caixa</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-dark-800/40 border border-dark-700 rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="font-bold text-sm text-white"><i class="fa-solid fa-users-gear text-purple-400 mr-1.5"></i> Equipe de Atendentes</h4>
+                        <button type="button" id="unlockUsersManageBtn" onclick="requestUnlockUsersManagement()" class="px-3 py-1.5 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300 text-xs font-bold"><i class="fa-solid fa-lock-open mr-1"></i> Liberar Equipe</button>
+                    </div>
+                    <div id="usersManagementPanel" class="hidden space-y-3 pt-2 border-t border-dark-700">
+                        <form onsubmit="addNewOperatorUser(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                            <div class="sm:col-span-5"><input type="text" id="newUserNameInput" placeholder="Nome do Atendente" required class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-xs text-white"></div>
+                            <div class="sm:col-span-4">
+                                <select id="newUserRoleInput" class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-xs text-white">
+                                    <option value="Atendente">Atendente</option>
+                                    <option value="Caixa / Bar">Caixa / Bar</option>
+                                    <option value="Gerente">Gerente</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-3"><input type="text" id="newUserPinInput" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" placeholder="PIN" required class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-xs text-center font-black text-white"></div>
+                            <div class="sm:col-span-12 flex justify-end"><button type="submit" class="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold"><i class="fa-solid fa-user-plus mr-1"></i> Salvar Atendente</button></div>
+                        </form>
+                        <div id="usersListManage" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="installAppModal" class="hidden fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-dark-900 border border-dark-700 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-pop">
+            <div class="p-4 border-b border-dark-700 flex items-center justify-between bg-dark-800">
+                <h3 class="font-extrabold text-base sm:text-lg text-white"><i class="fa-solid fa-mobile-screen-button text-cyan-300 mr-1.5"></i> Labirinto Psicadélico — App</h3>
+                <button type="button" onclick="closeModal('installAppModal')" class="w-8 h-8 rounded-lg bg-dark-700 text-zinc-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-4 space-y-4 text-xs sm:text-sm text-zinc-300">
+                <button type="button" id="directInstallAppBtn" onclick="triggerNativeInstallPrompt()" class="hidden w-full py-3 px-4 rounded-xl mystic-gold-btn font-black uppercase text-xs sm:text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-download"></i><span>Instalar App Agora</span></button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" onclick="downloadStandaloneAppFile()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-extrabold text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-file-arrow-down"></i><span>Baixar App (.html)</span></button>
+                    <button type="button" onclick="openAppInStandaloneWindow()" class="w-full py-2.5 px-3 rounded-xl bg-purple-500/20 border border-purple-400/50 text-purple-200 font-extrabold text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-up-right-from-square"></i><span>Abrir Tela Cheia</span></button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" onclick="downloadSourceCodeFile()" class="w-full py-2.5 px-3 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 font-extrabold text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-code"></i><span>Baixar Código (.html)</span></button>
+                    <button type="button" onclick="copyFullSourceCode()" class="w-full py-2.5 px-3 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 font-extrabold text-xs flex items-center justify-center gap-2"><i class="fa-regular fa-copy"></i><span>Copiar Código</span></button>
+                </div>
+                <div class="bg-dark-800/80 border border-dark-700 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="font-bold text-cyan-300 text-xs uppercase tracking-wider">Link do App</p>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="generateGitHubPagesLink()" class="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[11px] font-bold"><i class="fa-brands fa-github mr-1"></i> GitHub Pages</button>
+                            <button type="button" onclick="generateAppDownloadLink()" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-[11px] font-bold"><i class="fa-solid fa-link mr-1"></i> Gerar Link</button>
+                        </div>
+                    </div>
+                    <div id="githubPagesFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                        <input type="text" id="ghUsernameInput" oninput="updateGitHubPagesPreview()" placeholder="Usuário GitHub" class="bg-dark-900 border border-dark-600 rounded-lg px-2.5 py-1.5 text-[11px] text-white">
+                        <input type="text" id="ghRepoInput" oninput="updateGitHubPagesPreview()" placeholder="Repositório" class="bg-dark-900 border border-dark-600 rounded-lg px-2.5 py-1.5 text-[11px] text-white">
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <input type="text" id="generatedAppLinkInput" readonly placeholder="https://SEU_USUARIO.github.io/SEU_REPOSITORIO/" class="flex-1 bg-dark-900 border border-dark-600 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-zinc-200">
+                        <button type="button" onclick="copyGeneratedAppLink()" class="px-2.5 py-1.5 rounded-lg bg-dark-700 text-amber-300 text-xs font-bold"><i class="fa-regular fa-copy"></i></button>
+                        <button type="button" onclick="openGeneratedAppLink()" class="px-2.5 py-1.5 rounded-lg bg-dark-700 text-emerald-300 text-xs font-bold"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="fixed top-16 right-4 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        let deferredPwaPrompt = null;
+        let generatedAppBlobUrl = null;
+
+        function safeStorageGet(key) {
+            try { return window.localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function safeStorageSet(key, value) {
+            try { window.localStorage.setItem(key, value); } catch (e) {}
+        }
+        function safeStorageRemove(key) {
+            try { window.localStorage.removeItem(key); } catch (e) {}
+        }
+
+        function setupPwaApp() {
+            try {
+                const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='96' fill='#292524'/><circle cx='96' cy='96' r='82' fill='none' stroke='#e879f9' stroke-width='8' stroke-dasharray='460 32'/><circle cx='96' cy='96' r='56' fill='none' stroke='#22d3ee' stroke-width='8' stroke-dasharray='290 28'/><circle cx='96' cy='96' r='30' fill='none' stroke='#f5b942' stroke-width='8' stroke-dasharray='145 24'/><circle cx='96' cy='96' r='10' fill='#d6d3d1'/></svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+                const manifest = {
+                    name: 'Labirinto Psicadélico PDV',
+                    short_name: 'Labirinto PDV',
+                    start_url: './',
+                    display: 'standalone',
+                    background_color: '#050412',
+                    theme_color: '#8b5cf6',
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const linkEl = document.getElementById('pwaManifestLink');
+                if (linkEl) linkEl.setAttribute('href', URL.createObjectURL(manifestBlob));
+
+                const isHttpOrigin = /^https?:$/.test(window.location.protocol) && window.location.origin && window.location.origin !== 'null';
+                if ('serviceWorker' in navigator && isHttpOrigin) {
+                    const swCode = `
+                        const CACHE_NAME = 'labirinto-pdv-v1';
+                        self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./']))); });
+                        self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+                        self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });
+                    `;
+                    navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }))).catch(() => {});
+                }
+            } catch (err) {}
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+            const directBtn = document.getElementById('directInstallAppBtn');
+            if (directBtn) directBtn.classList.remove('hidden');
+        });
+
+        function installPwaApp() {
+            const directBtn = document.getElementById('directInstallAppBtn');
+            if (directBtn) directBtn.classList.toggle('hidden', !deferredPwaPrompt);
+            openModal('installAppModal');
+        }
+
+        async function triggerNativeInstallPrompt() {
+            if (!deferredPwaPrompt) return;
+            try {
+                deferredPwaPrompt.prompt();
+                await deferredPwaPrompt.userChoice;
+                deferredPwaPrompt = null;
+            } catch (err) {}
+        }
+
+        function downloadStandaloneAppFile() {
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Arquivo index.html baixado!', 'success');
+        }
+
+        function downloadSourceCodeFile() { downloadStandaloneAppFile(); }
+
+        function copyFullSourceCode() {
+            const textarea = document.createElement('textarea');
+            textarea.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try { document.execCommand('copy'); showToast('Código copiado!', 'success'); } catch (e) {}
+            document.body.removeChild(textarea);
+        }
+
+        function generateGitHubPagesLink() {
+            document.getElementById('githubPagesFields')?.classList.remove('hidden');
+            updateGitHubPagesPreview(true);
+        }
+
+        function updateGitHubPagesPreview(notify = false) {
+            const input = document.getElementById('generatedAppLinkInput');
+            if (!input) return;
+            const user = (document.getElementById('ghUsernameInput')?.value || '').trim().replace(/^@+/, '');
+            const repo = (document.getElementById('ghRepoInput')?.value || '').trim().replace(/^\/+|\/+$/g, '');
+            if (user && repo) {
+                input.value = `https://${user}.github.io/${repo}/`;
+                if (notify) showToast('Link do GitHub Pages montado!', 'success');
+            } else {
+                input.value = 'https://SEU_USUARIO.github.io/SEU_REPOSITORIO/';
+            }
+        }
+
+        function generateAppDownloadLink() {
+            const input = document.getElementById('generatedAppLinkInput');
+            if (!input) return;
+            if (window.location.protocol.startsWith('http') && !window.location.href.startsWith('blob:')) {
+                input.value = window.location.href;
+                showToast('Link do App gerado!', 'success');
+                return;
+            }
+            if (generatedAppBlobUrl) URL.revokeObjectURL(generatedAppBlobUrl);
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            generatedAppBlobUrl = URL.createObjectURL(blob);
+            input.value = generatedAppBlobUrl;
+        }
+
+        function copyGeneratedAppLink() {
+            const input = document.getElementById('generatedAppLinkInput');
+            if (!input || !input.value) return;
+            const ta = document.createElement('textarea');
+            ta.value = input.value;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('Link copiado!', 'success'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function openGeneratedAppLink() {
+            const val = document.getElementById('generatedAppLinkInput')?.value;
+            if (val) window.open(val, '_blank', 'noopener,noreferrer');
+        }
+
+        function openAppInStandaloneWindow() {
+            window.open(window.location.href, '_blank', 'noopener,noreferrer');
+        }
+
+        setupPwaApp();
+
+        const STORAGE_KEYS = {
+            PRODUCTS: 'barfesta_products_v1',
+            SALES: 'barfesta_sales_v1',
+            ORDER_SEQ: 'barfesta_order_seq_v1',
+            CURRENCY: 'barfesta_currency_v1',
+            MANAGER_PIN: 'barfesta_manager_pin_v1',
+            USERS: 'barfesta_users_v1',
+            CURRENT_USER_ID: 'barfesta_current_user_id_v1'
+        };
+
+        const DEFAULT_USERS = [
+            { id: 'u_gerente', name: 'Gerente (Admin)', role: 'Gerente', pin: '1234' },
+            { id: 'u_caixa1', name: 'Operador Caixa 1', role: 'Caixa / Bar', pin: '1111' },
+            { id: 'u_bar1', name: 'Atendente Bar', role: 'Caixa / Bar', pin: '2222' }
+        ];
+
+        const DEFAULT_PRODUCTS = [
+            { id: 'p1', name: 'Cerveja Lata 350ml', category: 'Cervejas', price: 8.00, emoji: '🍺', stock: 120, lowStockAlert: 15 },
+            { id: 'p2', name: 'Chopp 400ml', category: 'Cervejas', price: 12.00, emoji: '🍻', stock: 80, lowStockAlert: 10 },
+            { id: 'p3', name: 'Caipirinha Limão', category: 'Drinks', price: 18.00, emoji: '🍹', stock: null, lowStockAlert: 10 },
+            { id: 'p4', name: 'Gin Tônica', category: 'Drinks', price: 22.00, emoji: '🍸', stock: null, lowStockAlert: 10 },
+            { id: 'p5', name: 'Água Mineral 500ml', category: 'Sem Álcool', price: 5.00, emoji: '💧', stock: 100, lowStockAlert: 15 },
+            { id: 'p6', name: 'Refrigerante Lata', category: 'Sem Álcool', price: 7.00, emoji: '🥤', stock: 80, lowStockAlert: 12 }
+        ];
+
+        const CATEGORIES = ['Todos', 'Cervejas', 'Drinks', 'Destilados', 'Sem Álcool', 'Combos/Petiscos'];
+
+        let state = {
+            products: [],
+            cart: [],
+            sales: [],
+            users: [],
+            currentUserId: null,
+            selectedLoginUserId: null,
+            usersManagementUnlocked: false,
+            orderSeq: 1,
+            currency: 'EUR',
+            managerPin: '1234',
+            selectedCategory: 'Todos',
+            selectedPayment: 'PIX / MBWay',
+            pendingPinCallback: null,
+            activeSaleDetailId: null,
+            reportDateMode: 'ALL',
+            reportCustomDate: ''
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStateFromStorage();
+            updateCurrencyUI();
+            renderCategoryTabs();
+            renderCatalog();
+            renderCart();
+            selectPaymentMethod('PIX / MBWay');
+            updateHeaderStats();
+            if (!getCurrentUser()) openUserLoginModal(true);
+        });
+
+        function loadStateFromStorage() {
+            try {
+                const p = safeStorageGet(STORAGE_KEYS.PRODUCTS);
+                state.products = p ? JSON.parse(p) : [...DEFAULT_PRODUCTS];
+                const s = safeStorageGet(STORAGE_KEYS.SALES);
+                state.sales = s ? JSON.parse(s) : [];
+                state.orderSeq = parseInt(safeStorageGet(STORAGE_KEYS.ORDER_SEQ) || '1', 10);
+                state.currency = safeStorageGet(STORAGE_KEYS.CURRENCY) || 'EUR';
+                state.managerPin = safeStorageGet(STORAGE_KEYS.MANAGER_PIN) || '1234';
+                const u = safeStorageGet(STORAGE_KEYS.USERS);
+                state.users = u ? JSON.parse(u) : [...DEFAULT_USERS];
+                const curId = safeStorageGet(STORAGE_KEYS.CURRENT_USER_ID);
+                state.currentUserId = state.users.some(x => x.id === curId) ? curId : null;
+            } catch (e) {
+                state.products = [...DEFAULT_PRODUCTS];
+                state.users = [...DEFAULT_USERS];
+            }
+        }
+
+        function saveUsersToStorage() { safeStorageSet(STORAGE_KEYS.USERS, JSON.stringify(state.users)); }
+        function saveProductsToStorage() { safeStorageSet(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products)); }
+        function saveSalesToStorage() {
+            safeStorageSet(STORAGE_KEYS.SALES, JSON.stringify(state.sales));
+            safeStorageSet(STORAGE_KEYS.ORDER_SEQ, String(state.orderSeq));
+        }
+        function getCurrentUser() { return state.users.find(u => u.id === state.currentUserId) || null; }
+
+        function openUserLoginModal(forceLogin = false) {
+            document.getElementById('closeUserLoginBtn')?.classList.toggle('hidden', forceLogin && !getCurrentUser());
+            state.selectedLoginUserId = getCurrentUser()?.id || state.users[0]?.id || null;
+            document.getElementById('userLoginPinInput').value = '';
+            document.getElementById('userLoginError').classList.add('hidden');
+            renderLoginUsersGrid();
+            openModal('userLoginModal');
+        }
+
+        function renderLoginUsersGrid() {
+            const grid = document.getElementById('loginUsersGrid');
+            const selected = state.users.find(u => u.id === state.selectedLoginUserId) || state.users[0];
+            if (selected) {
+                state.selectedLoginUserId = selected.id;
+                document.getElementById('selectedLoginUserName').textContent = selected.name;
+            }
+            grid.innerHTML = state.users.map(u => `
+                <button type="button" onclick="selectLoginUser('${u.id}')" class="p-3 rounded-xl border text-left transition ${u.id === state.selectedLoginUserId ? 'bg-emerald-500/15 border-emerald-500 text-white' : 'bg-dark-900 border-dark-700 text-zinc-300'}">
+                    <p class="font-bold text-sm truncate">${u.name}</p>
+                    <p class="text-[11px] text-zinc-400">${u.role}</p>
+                </button>
+            `).join('');
+        }
+
+        function selectLoginUser(id) {
+            state.selectedLoginUserId = id;
+            renderLoginUsersGrid();
+            document.getElementById('userLoginPinInput').focus();
+        }
+
+        function submitUserLogin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('userLoginPinInput').value.trim();
+            const user = state.users.find(u => u.id === state.selectedLoginUserId);
+            if (!user) return;
+            if (pin === user.pin || pin === state.managerPin) {
+                state.currentUserId = user.id;
+                safeStorageSet(STORAGE_KEYS.CURRENT_USER_ID, user.id);
+                updateHeaderStats();
+                closeModal('userLoginModal');
+                showToast(`Bem-vindo(a), ${user.name}!`, 'success');
+            } else {
+                document.getElementById('userLoginError').classList.remove('hidden');
+            }
+        }
+
+        function requestUnlockUsersManagement() {
+            requestProtectedAction('Gerenciar Equipe', () => {
+                state.usersManagementUnlocked = true;
+                document.getElementById('unlockUsersManageBtn').classList.add('hidden');
+                document.getElementById('usersManagementPanel').classList.remove('hidden');
+                renderUsersManagementList();
+            });
+        }
+
+        function addNewOperatorUser(e) {
+            e.preventDefault();
+            const name = document.getElementById('newUserNameInput').value.trim();
+            const role = document.getElementById('newUserRoleInput').value;
+            const pin = document.getElementById('newUserPinInput').value.trim();
+            if (!name || !/^\d{4,6}$/.test(pin)) return;
+            state.users.push({ id: 'u_' + Date.now(), name, role, pin });
+            saveUsersToStorage();
+            document.getElementById('newUserNameInput').value = '';
+            document.getElementById('newUserPinInput').value = '';
+            renderLoginUsersGrid();
+            renderUsersManagementList();
+        }
+
+        function removeOperatorUser(id) {
+            if (state.users.length <= 1) return;
+            state.users = state.users.filter(u => u.id !== id);
+            saveUsersToStorage();
+            renderLoginUsersGrid();
+            renderUsersManagementList();
+        }
+
+        function renderUsersManagementList() {
+            document.getElementById('usersListManage').innerHTML = state.users.map(u => `
+                <div class="bg-dark-900 border border-dark-700 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                    <span><strong>${u.name}</strong> (${u.role}) • PIN: ${u.pin}</span>
+                    <button type="button" onclick="removeOperatorUser('${u.id}')" class="text-rose-400 font-bold"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function requestProtectedAction(label, cb) {
+            state.pendingPinCallback = cb;
+            document.getElementById('pinAuthSubtitle').textContent = `Ação: ${label}`;
+            document.getElementById('pinInputDisplay').value = '';
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            openModal('pinAuthModal');
+        }
+
+        function appendPinDigit(d) {
+            const el = document.getElementById('pinInputDisplay');
+            if (el.value.length < 6) el.value += d;
+        }
+        function backspacePinDigit() {
+            const el = document.getElementById('pinInputDisplay');
+            el.value = el.value.slice(0, -1);
+        }
+        function submitPinAuth() {
+            if (document.getElementById('pinInputDisplay').value === state.managerPin) {
+                closeModal('pinAuthModal');
+                const cb = state.pendingPinCallback;
+                state.pendingPinCallback = null;
+                if (typeof cb === 'function') cb();
+            } else {
+                document.getElementById('pinErrorMsg').classList.remove('hidden');
+                document.getElementById('pinInputDisplay').value = '';
+            }
+        }
+
+        function openPinSettingsModal() {
+            requestProtectedAction('Alterar PIN', () => openModal('pinSettingsModal'));
+        }
+        function saveNewManagerPin(e) {
+            e.preventDefault();
+            const n = document.getElementById('newManagerPinInput').value.trim();
+            const c = document.getElementById('confirmNewManagerPinInput').value.trim();
+            if (!/^\d{4,6}$/.test(n) || n !== c) return;
+            state.managerPin = n;
+            safeStorageSet(STORAGE_KEYS.MANAGER_PIN, n);
+            closeModal('pinSettingsModal');
+            showToast('PIN atualizado!', 'success');
+        }
+
+        function formatMoney(v) {
+            const sym = state.currency === 'BRL' ? 'R$' : '€';
+            return `${sym} ${Number(v || 0).toFixed(2).replace('.', ',')}`;
+        }
+        function toggleCurrency() {
+            state.currency = state.currency === 'BRL' ? 'EUR' : 'BRL';
+            safeStorageSet(STORAGE_KEYS.CURRENCY, state.currency);
+            updateCurrencyUI();
+            renderCatalog();
+            renderCart();
+        }
+        function updateCurrencyUI() {
+            const sym = state.currency === 'BRL' ? 'R$' : '€';
+            document.getElementById('currencyBadge').textContent = sym;
+            document.getElementById('cashInputPrefix').textContent = sym;
+            document.querySelectorAll('.currency-symbol').forEach(el => { el.textContent = sym; });
+        }
+
+        function renderCategoryTabs() {
+            document.getElementById('categoryTabs').innerHTML = CATEGORIES.map(cat => `
+                <button type="button" onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${state.selectedCategory === cat ? 'bg-amber-500 text-dark-950' : 'bg-dark-800 text-zinc-300 border border-dark-700'}">${cat}</button>
+            `).join('');
+        }
+        function selectCategory(cat) { state.selectedCategory = cat; renderCategoryTabs(); renderCatalog(); }
+        function clearSearch() { document.getElementById('searchInput').value = ''; renderCatalog(); }
+
+        function getProductAvailableStock(prod) {
+            const limits = [];
+            if (typeof prod.stock === 'number') limits.push(prod.stock);
+            if (Array.isArray(prod.recipe)) {
+                prod.recipe.forEach(r => {
+                    const t = state.products.find(x => x.id === r.productId);
+                    if (t && typeof t.stock === 'number' && r.qty > 0) limits.push(Math.floor(t.stock / r.qty));
+                });
+            }
+            return limits.length ? Math.min(...limits) : null;
+        }
+
+        function getCartIngredientUsage() {
+            const u = {};
+            state.cart.forEach(item => {
+                const prod = state.products.find(p => p.id === item.productId);
+                if (!prod) return;
+                if (typeof prod.stock === 'number') u[prod.id] = (u[prod.id] || 0) + item.qty;
+                if (Array.isArray(prod.recipe)) prod.recipe.forEach(r => { u[r.productId] = (u[r.productId] || 0) + r.qty * item.qty; });
+            });
+            return u;
+        }
+
+        function canAddUnitsToCart(productId, extra = 1) {
+            const prod = state.products.find(p => p.id === productId);
+            if (!prod) return { ok: false, reason: 'Produto não encontrado.' };
+            const u = getCartIngredientUsage();
+            if (typeof prod.stock === 'number' && (u[prod.id] || 0) + extra > prod.stock) {
+                return { ok: false, reason: `Estoque insuficiente de ${prod.name}.` };
+            }
+            if (Array.isArray(prod.recipe)) {
+                for (const r of prod.recipe) {
+                    const t = state.products.find(x => x.id === r.productId);
+                    if (t && typeof t.stock === 'number' && (u[t.id] || 0) + r.qty * extra > t.stock) {
+                        return { ok: false, reason: `Insumo "${t.name}" insuficiente.` };
+                    }
+                }
+            }
+            return { ok: true };
+        }
+
+        function renderCatalog() {
+            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            document.getElementById('clearSearchBtn')?.classList.toggle('hidden', q.length === 0);
+            const list = state.products.filter(p => (state.selectedCategory === 'Todos' || p.category === state.selectedCategory) && (p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
+            document.getElementById('productGrid').innerHTML = list.map(prod => {
+                const inCart = state.cart.find(c => c.productId === prod.id);
+                const avail = getProductAvailableStock(prod);
+                const isOut = avail !== null && avail <= 0;
+                return `
+                    <button type="button" onclick="addToCart('${prod.id}')" ${isOut ? 'disabled' : ''} class="product-card mystic-card relative ${isOut ? 'opacity-50' : ''} ${inCart ? 'ring-1 ring-amber-400' : ''} rounded-2xl p-3.5 flex flex-col justify-between text-left transition">
+                        ${inCart ? `<span class="absolute top-2.5 right-2.5 bg-amber-400 text-dark-950 text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">${inCart.qty}</span>` : ''}
+                        <div>
+                            <span class="text-3xl sm:text-4xl block mb-2">${prod.emoji}</span>
+                            <span class="text-[10px] font-bold uppercase text-purple-300/80 block">${prod.category}</span>
+                            <h3 class="font-bold text-sm sm:text-base text-purple-50 leading-snug mt-0.5">${prod.name}</h3>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-purple-500/20 flex items-center justify-between">
+                            <span class="font-black text-base sm:text-lg text-cyan-300">${formatMoney(prod.price)}</span>
+                            <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-amber-300 flex items-center justify-center text-xs"><i class="fa-solid fa-plus"></i></span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function addToCart(id) {
+            const prod = state.products.find(p => p.id === id);
+            if (!prod) return;
+            const chk = canAddUnitsToCart(id, 1);
+            if (!chk.ok) { showToast(chk.reason, 'error'); return; }
+            const ex = state.cart.find(i => i.productId === id);
+            if (ex) ex.qty += 1;
+            else state.cart.push({ productId: prod.id, name: prod.name, price: prod.price, emoji: prod.emoji, qty: 1 });
+            renderCatalog();
+            renderCart();
+        }
+
+        function updateCartQty(id, delta) {
+            const idx = state.cart.findIndex(i => i.productId === id);
+            if (idx === -1) return;
+            if (delta > 0) {
+                const chk = canAddUnitsToCart(id, delta);
+                if (!chk.ok) { showToast(chk.reason, 'error'); return; }
+            }
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            renderCatalog();
+            renderCart();
+        }
+
+        function requestClearCart() {
+            if (!state.cart.length) return;
+            openConfirmModal('Limpar Pedido', 'Deseja limpar os itens do pedido atual?', () => {
+                state.cart = [];
+                renderCatalog();
+                renderCart();
+            });
+        }
+
+        function renderCart() {
+            const listEl = document.getElementById('cartItemsList');
+            const emptyEl = document.getElementById('emptyCartState');
+            const isCourtesy = state.selectedPayment === 'Cortesia (Sem Cobrar)';
+            const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+            const totalVal = isCourtesy ? 0 : state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+            document.getElementById('cartItemCountBadge').textContent = totalQty;
+            document.getElementById('cartTotalDisplay').textContent = isCourtesy ? `${formatMoney(0)} (Sem Cobrar)` : formatMoney(totalVal);
+            document.getElementById('mobileCartBadge').textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'itens'}`;
+            document.getElementById('mobileCartTotal').textContent = isCourtesy ? 'Cortesia' : formatMoney(totalVal);
+            document.getElementById('checkoutBtnLabel').textContent = isCourtesy ? 'Dar Baixa Sem Cobrar' : 'Finalizar Venda';
+            document.getElementById('clearCartBtn').disabled = state.cart.length === 0;
+            document.getElementById('checkoutBtn').disabled = state.cart.length === 0;
+
+            if (!state.cart.length) {
+                listEl.innerHTML = '';
+                if (emptyEl) { listEl.appendChild(emptyEl); emptyEl.classList.remove('hidden'); }
+            } else {
+                if (emptyEl) emptyEl.classList.add('hidden');
+                listEl.innerHTML = state.cart.map(item => `
+                    <div class="bg-dark-900/90 border border-purple-500/25 rounded-xl p-3 flex items-center justify-between gap-2.5">
+                        <div class="min-w-0 flex-1">
+                            <p class="font-bold text-sm text-white truncate">${item.emoji} ${item.name}</p>
+                            <p class="text-xs text-purple-200/75 mt-0.5">${isCourtesy ? 'Cortesia' : formatMoney(item.price)} cada • <span class="text-cyan-300 font-bold">${isCourtesy ? '0,00' : formatMoney(item.price * item.qty)}</span></p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="updateCartQty('${item.productId}', -1)" class="w-8 h-8 rounded-lg bg-dark-800 border border-dark-600 text-rose-300 font-black text-xs"><i class="fa-solid fa-minus"></i></button>
+                            <span class="w-6 text-center font-black text-sm text-amber-300">${item.qty}</span>
+                            <button type="button" onclick="updateCartQty('${item.productId}', 1)" class="w-8 h-8 rounded-lg bg-dark-800 border border-dark-600 text-emerald-300 font-black text-xs"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            calculateChange();
+        }
+
+        function toggleMobileCart(show) {
+            document.getElementById('cartPanel').classList.toggle('translate-y-full', !show);
+        }
+
+        function selectPaymentMethod(method) {
+            state.selectedPayment = method;
+            document.querySelectorAll('.pay-btn').forEach(btn => {
+                const active = btn.getAttribute('data-pay') === method;
+                btn.className = active
+                    ? 'pay-btn py-2.5 px-2 rounded-xl border border-amber-400 bg-gradient-to-b from-amber-400/25 to-purple-600/25 text-amber-200 text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 transition'
+                    : 'pay-btn py-2.5 px-2 rounded-xl border border-purple-500/20 bg-dark-900/80 text-purple-200/70 text-xs sm:text-sm font-bold flex flex-col items-center justify-center gap-1 transition';
+            });
+            document.getElementById('cashCalculatorBox').classList.toggle('hidden', method !== 'Dinheiro');
+            renderCart();
+        }
+
+        function setExactCash() {
+            const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('cashReceivedInput').value = total.toFixed(2);
+            calculateChange();
+        }
+        function addCashNote(n) {
+            const el = document.getElementById('cashReceivedInput');
+            el.value = ((parseFloat(el.value) || 0) + n).toFixed(2);
+            calculateChange();
+        }
+        function calculateChange() {
+            const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const rec = parseFloat(document.getElementById('cashReceivedInput')?.value) || 0;
+            document.getElementById('changeAmountDisplay').textContent = formatMoney(Math.max(0, rec - total));
+        }
+
+        function finalizeSale() {
+            if (!state.cart.length) return;
+            const user = getCurrentUser();
+            if (!user) { openUserLoginModal(true); return; }
+
+            const deductions = getCartIngredientUsage();
+            for (const [pid, qty] of Object.entries(deductions)) {
+                const p = state.products.find(x => x.id === pid);
+                if (p && typeof p.stock === 'number' && qty > p.stock) {
+                    showToast(`Estoque insuficiente de "${p.name}".`, 'error');
+                    return;
+                }
+            }
+            for (const [pid, qty] of Object.entries(deductions)) {
+                const p = state.products.find(x => x.id === pid);
+                if (p && typeof p.stock === 'number') p.stock = Math.max(0, p.stock - qty);
+            }
+            saveProductsToStorage();
+
+            const isCourtesy = state.selectedPayment === 'Cortesia (Sem Cobrar)';
+            const total = isCourtesy ? 0 : state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const rec = state.selectedPayment === 'Dinheiro' ? (parseFloat(document.getElementById('cashReceivedInput').value) || total) : total;
+            const chg = state.selectedPayment === 'Dinheiro' ? Math.max(0, rec - total) : 0;
+
+            const sale = {
+                id: 'sale_' + Date.now(),
+                orderNumber: state.orderSeq,
+                timestamp: new Date().toISOString(),
+                operatorId: user.id,
+                operatorName: user.name,
+                items: state.cart.map(i => ({ ...i, price: isCourtesy ? 0 : i.price })),
+                total,
+                isCourtesy,
+                paymentMethod: state.selectedPayment,
+                cashReceived: rec,
+                change: chg,
+                canceled: false,
+                refundLogs: []
+            };
+
+            state.sales.unshift(sale);
+            state.orderSeq += 1;
+            saveSalesToStorage();
+
+            document.getElementById('receiptOrderNumber').textContent = '#' + String(sale.orderNumber).padStart(3, '0');
+            document.getElementById('receiptTimestamp').textContent = new Date(sale.timestamp).toLocaleString('pt-BR');
+            document.getElementById('receiptOperatorName').textContent = sale.operatorName || 'Operador';
+            document.getElementById('receiptPaymentMethod').textContent = sale.paymentMethod;
+            document.getElementById('receiptTotal').textContent = isCourtesy ? `${formatMoney(0)} (Sem Cobrar)` : formatMoney(sale.total);
+            document.getElementById('receiptItemsList').innerHTML = sale.items.map(i => `
+                <div class="flex justify-between text-zinc-200">
+                    <span><strong class="text-amber-400">${i.qty}x</strong> ${i.emoji} ${i.name}</span>
+                    <span class="font-bold">${isCourtesy ? 'Cortesia' : formatMoney(i.price * i.qty)}</span>
+                </div>
+            `).join('');
+            document.getElementById('receiptChangeRow').classList.toggle('hidden', !(sale.paymentMethod === 'Dinheiro' && sale.change > 0));
+            document.getElementById('receiptChange').textContent = formatMoney(sale.change);
+
+            state.cart = [];
+            document.getElementById('cashReceivedInput').value = '';
+            renderCatalog();
+            renderCart();
+            updateHeaderStats();
+            toggleMobileCart(false);
+            openModal('receiptModal');
+        }
+
+        function updateHeaderStats() {
+            document.getElementById('headerSalesCount').textContent = state.sales.filter(s => !s.canceled).length;
+            document.getElementById('headerNextOrder').textContent = '#' + String(state.orderSeq).padStart(3, '0');
+            document.getElementById('headerOperatorName').textContent = getCurrentUser()?.name || '---';
+        }
+
+        function getLocalDateKey(iso) {
+            const d = iso ? new Date(iso) : new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function setReportDateFilter(mode, custom = '') {
+            state.reportDateMode = mode;
+            state.reportCustomDate = mode === 'TODAY' ? getLocalDateKey() : custom;
+            renderReportsData();
+        }
+
+        function getFilteredSalesForReport() {
+            if (state.reportDateMode === 'ALL') return state.sales;
+            const target = state.reportDateMode === 'TODAY' ? getLocalDateKey() : state.reportCustomDate;
+            return target ? state.sales.filter(s => getLocalDateKey(s.timestamp) === target) : state.sales;
+        }
+
+        function openReportsModal() { renderReportsData(); openModal('reportsModal'); }
+
+        function renderReportsData() {
+            const scoped = getFilteredSalesForReport();
+            const valid = scoped.filter(s => !s.canceled);
+            const rev = valid.reduce((a, s) => a + s.total, 0);
+            const orders = valid.length;
+            const items = valid.reduce((a, s) => a + s.items.reduce((b, i) => b + i.qty, 0), 0);
+
+            document.getElementById('repTotalRevenue').textContent = formatMoney(rev);
+            document.getElementById('repTotalOrders').textContent = orders;
+            document.getElementById('repAvgTicket').textContent = formatMoney(orders ? rev / orders : 0);
+            document.getElementById('repTotalItems').textContent = items;
+
+            const payTotals = { 'PIX / MBWay': 0, 'Cartão': 0, 'Dinheiro': 0 };
+            let courtesyCount = 0;
+            scoped.forEach(s => {
+                if (s.canceled) return;
+                if (s.isCourtesy || s.paymentMethod === 'Cortesia (Sem Cobrar)') { courtesyCount += 1; return; }
+                payTotals[s.paymentMethod] = (payTotals[s.paymentMethod] || 0) + s.total;
+            });
+
+            document.getElementById('repCourtesySummary').classList.toggle('hidden', courtesyCount === 0);
+            document.getElementById('repCourtesyCount').textContent = `${courtesyCount} baixas`;
+
+            document.getElementById('repPaymentBreakdown').innerHTML = Object.entries(payTotals).map(([m, v]) => {
+                const pct = rev > 0 ? Math.round((v / rev) * 100) : 0;
+                return `<div class="space-y-1"><div class="flex justify-between text-xs font-bold"><span>${m}</span><span>${formatMoney(v)} (${pct}%)</span></div><div class="w-full h-2 bg-dark-900 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${pct}%"></div></div></div>`;
+            }).join('');
+
+            const ops = {};
+            valid.forEach(s => {
+                const k = s.operatorName || 'Operador';
+                if (!ops[k]) ops[k] = { name: k, orders: 0, rev: 0 };
+                ops[k].orders += 1;
+                ops[k].rev += s.total;
+            });
+            document.getElementById('repOperatorBreakdown').innerHTML = Object.values(ops).sort((a, b) => b.rev - a.rev).map(o => `
+                <div class="flex justify-between py-1.5 border-b border-dark-700/60 last:border-0 text-xs"><span><strong>${o.name}</strong> (${o.orders})</span><span class="text-emerald-400 font-black">${formatMoney(o.rev)}</span></div>
+            `).join('') || '<p class="text-xs text-zinc-500">Sem vendas.</p>';
+
+            const prods = {};
+            valid.forEach(s => s.items.forEach(i => {
+                if (!prods[i.name]) prods[i.name] = { name: i.name, emoji: i.emoji, qty: 0 };
+                prods[i.name].qty += i.qty;
+            }));
+            document.getElementById('repTopProducts').innerHTML = Object.values(prods).sort((a, b) => b.qty - a.qty).map((p, idx) => `
+                <div class="flex justify-between py-1.5 border-b border-dark-700/60 last:border-0 text-xs"><span>#${idx + 1} ${p.emoji} ${p.name}</span><span class="font-black text-amber-400">${p.qty} un.</span></div>
+            `).join('') || '<p class="text-xs text-zinc-500">Sem vendas.</p>';
+
+            document.getElementById('repSalesHistory').innerHTML = scoped.map(s => `
+                <div class="p-3 rounded-xl border ${s.canceled ? 'bg-rose-950/20 border-rose-900/40 opacity-65' : 'bg-dark-900 border-dark-700'} flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="font-black text-amber-400">#${String(s.orderNumber).padStart(3, '0')}</span>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-bold text-[11px]">
+                                <i class="fa-solid fa-user text-[9px]"></i> ${s.operatorName || 'Operador'}
+                            </span>
+                            <span class="text-zinc-400">${new Date(s.timestamp).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} • ${s.paymentMethod}</span>
+                        </div>
+                        <p class="text-zinc-300 truncate mt-1">${s.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="font-black ${s.canceled ? 'line-through text-zinc-500' : 'text-emerald-400'}">${formatMoney(s.total)}</span>
+                        <button onclick="openSaleDetails('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-dark-700 text-zinc-200 font-bold">Detalhes</button>
+                    </div>
+                </div>
+            `).join('') || '<p class="text-xs text-zinc-500">Sem pedidos.</p>';
+        }
+
+        function openSaleDetails(saleId) {
+            const sale = state.sales.find(s => s.id === saleId);
+            if (!sale) return;
+            state.activeSaleDetailId = saleId;
+            document.getElementById('detOrderNumber').textContent = '#' + String(sale.orderNumber).padStart(3, '0');
+            document.getElementById('detOrderMeta').textContent = `${new Date(sale.timestamp).toLocaleString('pt-BR')} • ${sale.paymentMethod} • Atendente: ${sale.operatorName || 'Operador'}`;
+            document.getElementById('detNetTotal').textContent = formatMoney(sale.total);
+            document.getElementById('detItemsList').innerHTML = sale.items.map((item, idx) => `
+                <div class="bg-dark-800 border border-dark-700 rounded-xl p-3 flex items-center justify-between text-xs">
+                    <span>${item.emoji} <strong>${item.name}</strong> (${item.qty}x)</span>
+                    ${!sale.canceled ? `<button type="button" onclick="requestPartialRefund('${sale.id}', ${idx}, 1)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold">-1 un.</button>` : ''}
+                </div>
+            `).join('');
+            const cancelBtn = document.getElementById('detCancelFullBtn');
+            cancelBtn.classList.toggle('hidden', sale.canceled);
+            cancelBtn.onclick = () => requestFullCancelSale(sale.id);
+            openModal('saleDetailsModal');
+        }
+
+        function requestPartialRefund(saleId, itemIdx, qty) {
+            requestProtectedAction('Estorno Parcial', () => {
+                const sale = state.sales.find(s => s.id === saleId);
+                if (!sale || sale.canceled) return;
+                const item = sale.items[itemIdx];
+                if (!item || item.qty < qty) return;
+                item.qty -= qty;
+                sale.total = Math.max(0, sale.total - item.price * qty);
+                if (item.qty === 0) sale.items.splice(itemIdx, 1);
+                if (!sale.items.length) sale.canceled = true;
+                saveSalesToStorage();
+                renderReportsData();
+                updateHeaderStats();
+                openSaleDetails(saleId);
+            });
+        }
+
+        function requestFullCancelSale(saleId) {
+            requestProtectedAction('Cancelar Venda', () => {
+                const sale = state.sales.find(s => s.id === saleId);
+                if (!sale || sale.canceled) return;
+                sale.canceled = true;
+                saveSalesToStorage();
+                renderReportsData();
+                updateHeaderStats();
+                openSaleDetails(saleId);
+            });
+        }
+
+        function requestResetRegister() {
+            requestProtectedAction('Zerar Caixa', () => {
+                openConfirmModal('Zerar Caixa', 'Apagar todas as vendas e reiniciar senhas?', () => {
+                    state.sales = [];
+                    state.orderSeq = 1;
+                    saveSalesToStorage();
+                    renderReportsData();
+                    updateHeaderStats();
+                });
+            });
+        }
+
+        function copyWhatsAppSummary() {
+            const valid = state.sales.filter(s => !s.canceled);
+            const rev = valid.reduce((a, s) => a + s.total, 0);
+            const byOp = {};
+            valid.forEach(s => {
+                const name = s.operatorName || 'Operador';
+                if (!byOp[name]) byOp[name] = { orders: 0, total: 0 };
+                byOp[name].orders += 1;
+                byOp[name].total += s.total;
+            });
+            const opLines = Object.entries(byOp).map(([name, data]) => `• ${name}: ${data.orders} vendas (${formatMoney(data.total)})`);
+            const txt = [
+                `📊 *FECHAMENTO - LABIRINTO PDV*`,
+                `Pedidos: ${valid.length}`,
+                `Total: *${formatMoney(rev)}*`,
+                ``,
+                `*Vendas por Atendente:*`,
+                ...(opLines.length ? opLines : ['• Nenhuma venda'])
+            ].join('\n');
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('Resumo copiado!', 'success'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function exportCSV() {
+            if (!state.sales.length) return;
+            const rows = ['Ficha;Atendente;Data;Status;Pagamento;Total', ...state.sales.map(s => `#${s.orderNumber};${s.operatorName || 'Operador'};${new Date(s.timestamp).toLocaleString('pt-BR')};${s.canceled ? 'Cancelado' : 'OK'};${s.paymentMethod};${s.total.toFixed(2).replace('.', ',')}`)];
+            const a = document.createElement('a');
+            a.href = encodeURI('data:text/csv;charset=utf-8,\uFEFF' + rows.join('\n'));
+            a.download = 'fechamento_labirinto.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function addRecipeRow(selectedId = '', qty = 1) {
+            const targets = state.products.filter(p => p.id !== document.getElementById('editProductId').value);
+            if (!targets.length) return;
+            const row = document.createElement('div');
+            row.className = 'recipe-row flex items-center gap-2';
+            row.innerHTML = `
+                <select class="recipe-prod-select flex-1 bg-dark-800 border border-dark-600 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                    ${targets.map(p => `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${p.emoji} ${p.name}</option>`).join('')}
+                </select>
+                <input type="number" min="1" value="${qty}" class="recipe-qty-input w-16 bg-dark-800 border border-dark-600 rounded-lg px-2 py-1.5 text-xs text-center font-bold text-white">
+                <button type="button" onclick="this.parentElement.remove()" class="text-rose-400 text-xs px-2"><i class="fa-solid fa-xmark"></i></button>
+            `;
+            document.getElementById('prodRecipeList').appendChild(row);
+        }
+
+        function getRecipeFromForm(excludeId = '') {
+            const map = {};
+            document.querySelectorAll('#prodRecipeList .recipe-row').forEach(r => {
+                const pid = r.querySelector('.recipe-prod-select').value;
+                const qty = Math.max(1, parseInt(r.querySelector('.recipe-qty-input').value, 10) || 1);
+                if (pid && pid !== excludeId) map[pid] = (map[pid] || 0) + qty;
+            });
+            return Object.entries(map).map(([productId, qty]) => ({ productId, qty }));
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('editProductId').value;
+            const emoji = document.getElementById('prodEmoji').value.trim() || '🍹';
+            const name = document.getElementById('prodName').value.trim();
+            const category = document.getElementById('prodCategory').value;
+            const price = parseFloat(document.getElementById('prodPrice').value);
+            const rawStock = document.getElementById('prodStock').value.trim();
+            const stock = rawStock === '' ? null : Math.max(0, parseInt(rawStock, 10));
+            const lowStockAlert = Math.max(1, parseInt(document.getElementById('prodLowStockAlert').value, 10) || 10);
+            const recipe = getRecipeFromForm(id);
+            if (!name || isNaN(price) || price <= 0) return;
+
+            if (id) {
+                const idx = state.products.findIndex(p => p.id === id);
+                if (idx !== -1) state.products[idx] = { ...state.products[idx], emoji, name, category, price, stock, lowStockAlert, recipe };
+            } else {
+                state.products.push({ id: 'prod_' + Date.now(), emoji, name, category, price, stock, lowStockAlert, recipe });
+            }
+            saveProductsToStorage();
+            resetProductForm();
+            renderManageProductsList();
+            renderCatalog();
+            showToast('Produto salvo!', 'success');
+        }
+
+        function editProduct(id) {
+            const p = state.products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('prodEmoji').value = p.emoji;
+            document.getElementById('prodName').value = p.name;
+            document.getElementById('prodCategory').value = p.category;
+            document.getElementById('prodPrice').value = p.price.toFixed(2);
+            document.getElementById('prodStock').value = typeof p.stock === 'number' ? p.stock : '';
+            document.getElementById('prodLowStockAlert').value = p.lowStockAlert || 10;
+            document.getElementById('prodRecipeList').innerHTML = '';
+            (p.recipe || []).forEach(r => addRecipeRow(r.productId, r.qty));
+            document.getElementById('cancelEditProdBtn').classList.remove('hidden');
+            document.getElementById('saveProdBtn').innerHTML = '<i class="fa-solid fa-check"></i><span>Salvar Alterações</span>';
+        }
+
+        function resetProductForm() {
+            document.getElementById('productForm').reset();
+            document.getElementById('editProductId').value = '';
+            document.getElementById('prodRecipeList').innerHTML = '';
+            document.getElementById('cancelEditProdBtn').classList.add('hidden');
+            document.getElementById('saveProdBtn').innerHTML = '<i class="fa-solid fa-plus"></i><span>Adicionar Produto</span>';
+        }
+
+        function deleteProduct(id) {
+            state.products = state.products.filter(p => p.id !== id);
+            saveProductsToStorage();
+            renderManageProductsList();
+            renderCatalog();
+        }
+
+        function resetDefaultCatalog() {
+            state.products = [...DEFAULT_PRODUCTS];
+            saveProductsToStorage();
+            renderManageProductsList();
+            renderCatalog();
+        }
+
+        function renderManageProductsList() {
+            document.getElementById('manageProdCount').textContent = state.products.length;
+            document.getElementById('manageProductsList').innerHTML = state.products.map(p => `
+                <div class="bg-dark-800 border border-dark-700 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+                    <div><strong>${p.emoji} ${p.name}</strong> • ${formatMoney(p.price)} • Est: ${typeof p.stock === 'number' ? p.stock : '∞'}</div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="editProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-dark-700 text-amber-400 font-bold"><i class="fa-solid fa-pen"></i></button>
+                        <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 font-bold"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openModal(id) {
+            if (id === 'productsModal') { resetProductForm(); renderManageProductsList(); }
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function openConfirmModal(title, msg, onConfirm) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = msg;
+            const btn = document.getElementById('confirmActionBtn');
+            const fresh = btn.cloneNode(true);
+            btn.parentNode.replaceChild(fresh, btn);
+            fresh.addEventListener('click', () => { closeModal('confirmModal'); onConfirm(); });
+            openModal('confirmModal');
+        }
+        function showToast(msg, type = 'success') {
+            const t = document.createElement('div');
+            t.className = `${type === 'error' ? 'bg-rose-600 border-rose-400' : 'bg-emerald-600 border-emerald-400'} border text-white px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-bold animate-pop`;
+            t.textContent = msg;
+            document.getElementById('toastContainer').appendChild(t);
+            setTimeout(() => t.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
